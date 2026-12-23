@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-tema="universal">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,84 +8,143 @@
 <meta property="og:title" content="Launcher de Modpacks">
 <meta property="og:description" content="Canjea tu código, pulsa JUGAR y los mods se instalan solos.">
 <meta property="og:image" content="https://piruchraul-max.github.io/launcher-modpacks/img/menu-universal.jpg">
+<meta name="theme-color" content="#1b120c">
 <link rel="icon" href="img/cubo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--noche:#101a2b;--ink:#1c2a22;--suave:#4b5d50;--tierra:#6b4429;--tierra2:#4a2e1b;--hierba:#80bf48;--boton:#23a35a;--crema:#fbf3df}
+:root{color-scheme:dark;--b:64px;--luz:#ffd977;--texto:#fff6e6;--suave:#e2d5c3;--verde:#3ddc84;--panel:#0e1520;--tit:"Jersey 15",Rubik,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{margin:0;background:var(--crema);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Jersey 15",Rubik,sans-serif;font-weight:400;line-height:.98;margin:0;text-wrap:balance}
-h1{font-size:clamp(50px,6.6vw,84px)}h2{font-size:clamp(42px,5vw,62px)}h3{font-size:31px;margin-bottom:6px}
-p{margin:0}img{max-width:100%;height:auto;display:block}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid #ffd34d;outline-offset:3px}
-.banda{padding:clamp(48px,6.5vw,96px) max(5vw,18px)}
-.banda>*{max-width:1180px;margin-inline:auto}
+html{scroll-behavior:smooth;background:#1b120c}
+body{margin:0;color:var(--texto);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:.98;margin:0;text-wrap:balance}
+h1{font-size:clamp(54px,7.4vw,104px)}h2{font-size:clamp(44px,5.4vw,72px)}h3{font-size:34px}
+[hidden]{display:none!important}p{margin:0}img,canvas{max-width:100%;display:block}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+a{color:var(--luz)}
+:focus-visible{outline:3px solid var(--luz);outline-offset:3px}
+code{background:#0006;padding:2px 7px;overflow-wrap:anywhere;font-size:.93em}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:64px;padding:8px 32px 14px;border:0;background:linear-gradient(#35c473,#1f9a53);color:#fff;font:400 36px/1 var(--tit);text-decoration:none;text-shadow:0 2px 0 #0d5c30;box-shadow:inset 0 3px 0 #8cf0b5,inset 0 -7px 0 #0f6b38,0 0 0 4px #07140d;margin:4px}
+.boton svg{flex:none}
+.boton:hover{background:linear-gradient(#4adf8a,#27b161)}
+.boton:active{box-shadow:inset 0 5px 0 #0f6b38,0 0 0 4px #07140d;padding-block:11px}
+.chico{min-height:44px;font-size:25px;padding:4px 18px 9px;box-shadow:inset 0 2px 0 #8cf0b5,inset 0 -5px 0 #0f6b38,0 0 0 3px #07140d}
 
 /* portada */
-#inicio{position:relative;height:clamp(620px,100svh,940px);color:#fff;overflow:hidden;background:#6fa9dc;display:flex;flex-direction:column;padding:22px max(5vw,18px) 34px}
-#escena{position:absolute;inset:0;width:100%;height:100%}
-#inicio::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#0c1828b8,#0c182870 38%,#0c182800 66%)}
+#inicio{position:relative;height:clamp(640px,100svh,980px);overflow:hidden;background:#6fa9dc;display:flex;flex-direction:column;padding:20px max(4vw,18px) 40px}
+#inicio>canvas{position:absolute;inset:0;width:100%;height:100%}
+#inicio::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(90% 95% at 0 45%,#0a1526bd,#0a152670 42%,#0a152600 68%)}
 #inicio>:not(canvas){position:relative;z-index:2}
-nav{display:flex;align-items:center;gap:26px;font-weight:500}
-nav b{display:flex;align-items:center;gap:10px;font:400 33px "Jersey 15",Rubik,sans-serif;margin-right:auto}
-nav a{color:#fff;text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:5px}
-.lema{margin-block:auto;max-width:540px;display:grid;justify-items:start;gap:18px;text-shadow:0 2px 10px #0c182899;padding-bottom:6vh}
-.lema h1{text-shadow:0 4px 0 #0c1828}
-.lema p{font-size:19px}
-.boton{display:inline-flex;align-items:center;gap:14px;min-height:62px;padding:10px 32px 14px;background:linear-gradient(#35c473,#1f9a53);color:#fff;font:400 34px "Jersey 15",Rubik,sans-serif;text-decoration:none;text-shadow:0 2px 0 #0d5c30;box-shadow:inset 0 3px 0 #8cf0b5,inset 0 -7px 0 #0f6b38,0 0 0 4px #07140d;margin:8px 4px}
-.boton:hover{background:linear-gradient(#46d984,#25ac5e)}
-.boton:active{box-shadow:inset 0 5px 0 #0f6b38,0 0 0 4px #07140d;padding-block:13px 11px}
+nav{display:flex;align-items:center;gap:28px;font-weight:500}
+nav b{display:flex;align-items:center;gap:10px;font:400 35px var(--tit);margin-right:auto}
+nav a:not(.boton){color:#fff;text-decoration:none;padding:10px 0;text-shadow:0 1px 5px #0c1828}nav a:not(.boton):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.lema{margin-block:auto;max-width:640px;display:grid;justify-items:start;gap:20px;padding-bottom:5vh}
+.lema h1{text-shadow:0 5px 0 #0a1526}
+.lema p{font-size:20px;max-width:29em;text-shadow:0 1px 8px #0a1526}
 .lema .nota{font-size:15px}
-.mundos{display:flex;align-self:flex-end;background:#0e1828ea;padding:6px;gap:6px}
-.mundos button{border:0;background:none;color:#c4d0dc;min-height:46px;padding:8px 20px;font-weight:500}
+.mundos{display:flex;align-items:center;align-self:flex-end;background:#0e1828ea;padding:6px;gap:6px;box-shadow:0 0 0 3px #07101c}
+.mundos span{padding:0 6px 0 14px;color:#c4d0dc;font-size:15px}
+.mundos button{border:0;background:none;color:#c4d0dc;min-height:46px;padding:8px 18px;font-weight:500}
 .mundos button:hover{color:#fff}
-.mundos button[aria-pressed=true]{background:#24594a;color:#fff;box-shadow:inset 4px 0 0 #3ddc84}
+.mundos button[aria-pressed=true]{background:#24594a;color:#fff;box-shadow:inset 0 -4px 0 var(--verde)}
 
-/* pasos: la tierra que hay debajo de la hierba */
-#pasos{background:var(--tierra);color:#fff;position:relative;padding-top:clamp(72px,8vw,120px)}
-#pasos::before{content:"";position:absolute;top:0;left:0;right:0;max-width:none;height:32px;background:conic-gradient(from 90deg at 16px 16px,#0000 75%,#5f9a35 0) 0 8px/64px 32px,linear-gradient(#80bf48 14px,#5f9a35 14px 20px,#0000 20px)}
-ol{list-style:none;padding:0;margin:clamp(26px,4vw,48px) auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
-li svg{display:block}
-ol svg{width:64px;height:64px;padding:14px;background:var(--tierra2);color:#ffd34d;margin-bottom:16px;box-shadow:inset 0 3px 0 #ffffff26,inset 0 -4px 0 #0004}
-ol p{color:#f3e3d0}ol a{color:#ffdf80}
-code{background:#0003;padding:2px 7px;overflow-wrap:anywhere;font-size:.94em}
+/* bajo tierra: el lienzo dibuja los bloques, las cuevas y la luz */
+#abajo{position:relative;overflow:clip;isolation:isolate}
+#terreno{position:absolute;inset:0;z-index:-1;width:100%;height:100%;max-width:none;image-rendering:pixelated}
+.cueva{position:relative;padding:calc(var(--b)*3.2) max(5vw,20px) calc(var(--b)*2.6)}
+.cueva>div{max-width:1180px;margin-inline:auto}
+.antorcha{position:absolute;width:var(--b);height:var(--b);pointer-events:none}
+.antorcha::before{content:"";position:absolute;inset:-190%;background:radial-gradient(closest-side,#ffb64738,#ffb64700);animation:arde 2.6s ease-in-out infinite alternate}
+.antorcha:nth-of-type(2n)::before{animation-duration:3.4s}
+@keyframes arde{0%{opacity:.55}35%{opacity:1}60%{opacity:.7}100%{opacity:.95}}
+.sub{font-size:20px;color:var(--suave);margin-top:14px;max-width:36em}
 
-/* el menú */
-#menu{background:var(--crema)}
-.dos{display:grid;grid-template-columns:1.7fr 1fr;gap:clamp(26px,4vw,60px);align-items:center}
-.marco{position:relative;box-shadow:0 0 0 6px var(--noche),14px 18px 0 6px #1c2a2226}
-.marco img{width:100%}
-.dos ul{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:20px}
-.dos li{display:grid;grid-template-columns:30px 1fr;gap:14px}
-.dos li svg{width:28px;height:28px;margin-top:1px;color:var(--boton)}
-.dos li span{display:block;color:var(--suave)}
+/* escalera de instalación */
+ol{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(4,1fr);align-items:start}
+ol li{height:calc(var(--b)*5);display:flex;flex-direction:column;justify-content:flex-end;padding:0 22px 20px 6px;margin-top:calc(var(--b)*var(--n))}
+ol canvas{width:96px;height:96px;image-rendering:pixelated;filter:drop-shadow(0 6px 0 #0006);margin:0 0 14px -4px}
+ol p{color:var(--suave);margin-top:6px}
+
+/* demostración */
+.ventana{margin-top:44px;position:relative;container-type:inline-size;box-shadow:0 0 0 6px #0a0f17,0 0 0 9px #4d5a69,0 34px 60px #000a;background:#0a0f17}
+.barra{display:flex;align-items:center;gap:10px;height:40px;padding:0 14px;background:#1a2330;font-size:14px;color:#c9d3de}
+.barra i{margin-left:auto;font-style:normal;color:#9fb0c0}
+.juego{position:relative;height:clamp(500px,56cqi,660px);overflow:hidden;font-family:var(--tit);font-size:25px;line-height:1.1;text-shadow:0 2px 0 #0009}
+.juego>canvas{position:absolute;inset:0;width:100%;height:100%}
+.lado{position:absolute;inset:0 auto 0 0;width:206px;background:#0c1523e0;border-right:3px solid #ffffff2e;padding:20px 12px;display:flex;flex-direction:column;gap:10px}
+.lado b{font-weight:400;display:flex;align-items:center;gap:12px;font-size:28px;margin:0 0 20px 6px}
+.lado button{border:0;background:none;text-align:left;min-height:52px;padding:6px 16px;display:flex;align-items:center;gap:16px;color:#c3cedb}
+.lado button:hover{background:#ffffff14;color:#fff}
+.lado button[aria-selected=true]{background:#24594ae0;color:#fff;box-shadow:inset 4px 0 0 var(--verde)}
+.lado svg{width:22px;height:22px}
+.zona{background:radial-gradient(75% 60% at 0 0,#0a1526a6,#0a152600);position:absolute;inset:0 0 0 206px;padding:34px 26px 26px;display:flex;flex-direction:column}
+.zona[hidden]{display:none}
+.cabeza{display:grid;justify-items:start;gap:14px}
+.cabeza strong{font-weight:400;font-size:clamp(44px,6cqi,70px);line-height:.95;text-shadow:0 4px 0 #0c1828}
+.cabeza img{width:min(300px,40cqi)}
+.cabeza span{background:#0c1523d9;padding:9px 18px 11px;box-shadow:inset 4px 0 0 var(--verde)}
+.mando{margin-top:auto;background:#0c1523e6;padding:14px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.tarjeta{border:0;text-align:left;background:linear-gradient(#4a5464,#353f4e);box-shadow:inset 0 2px 0 #7a8595,0 0 0 3px #05090f;padding:10px 18px;min-height:74px;display:grid;align-content:center;grid-template-columns:1fr 20px;align-items:center}
+.tarjeta:hover{background:linear-gradient(#56627400,#56627400),linear-gradient(#566274,#3e4959)}
+.tarjeta small{display:block;font-size:21px;color:#c5cfdb}
+.tarjeta svg{width:20px;height:20px}
+.mando .boton{min-height:74px;font-size:44px;margin:0;width:100%}
+.mando .boton:disabled{filter:saturate(.25) brightness(.8);cursor:default}
+.carga{grid-column:1/-1;display:grid;gap:8px}
+.carga[hidden]{display:none}
+.carga p{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.carga div{height:18px;background:#05090f;padding:3px}
+.carga div i{display:block;height:100%;width:0;background:linear-gradient(#5df0a0,#29b566)}
+.ficha{margin:auto;width:min(470px,100%);background:#0c1523ee;box-shadow:0 0 0 3px #05090f,inset 0 3px 0 var(--verde);padding:28px;display:grid;gap:16px}
+.ficha strong{font-weight:400;font-size:42px}
+.ficha label{font:15px/1.4 Rubik,sans-serif;color:#d2dbe5;text-shadow:none}
+.ficha input{width:100%;min-height:54px;padding:6px 16px;background:#05090f;border:3px solid #4d5a69;border-radius:0;font-size:26px;letter-spacing:.06em}
+.ficha .boton{margin:0}
+.datos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 44px;margin-top:54px}
+.datos p{color:var(--suave);margin-top:8px}
 
 /* dudas */
-#dudas{background:#cfe8b4}
-#dudas div{margin-top:clamp(20px,3vw,36px);display:grid;gap:10px}
-details{background:#f7fbef;padding:4px 22px}
-summary{cursor:pointer;font-weight:500;font-size:19px;padding:15px 0}
-details p{color:var(--suave);padding-bottom:20px;max-width:72ch}
-details a{color:#14713c}
-details code{background:#dcebc9}
+.dudas{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px clamp(30px,6vw,90px);align-items:start}
+.dudas>div:first-child{display:grid;gap:22px;justify-items:start}
+.lista{display:grid;gap:12px}
+details{background:#12161fe8;box-shadow:inset 0 2px 0 #ffffff1c,inset 0 -3px 0 #0008,0 0 0 3px #06080c}
+summary{list-style:none;cursor:pointer;font:400 27px/1.1 var(--tit);padding:17px 22px 19px;display:flex;justify-content:space-between;gap:18px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(var(--luz) 0 0) center/18px 5px no-repeat,linear-gradient(var(--luz) 0 0) center/5px 18px no-repeat}
+[open] summary::after{background-size:18px 5px,0 0}
+summary:hover{color:var(--luz)}
+details p{color:#d5dae3;padding:0 22px 22px;max-width:62ch}
 
-footer{background:var(--noche);color:#b9c6d4;padding:40px max(5vw,18px);font-size:15px}
-footer div{max-width:1180px;margin:auto;display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;align-items:center}
-footer a{color:#fff}
-@media(max-width:920px){.dos{grid-template-columns:minmax(0,1fr)}ol{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:620px){
- nav a{display:none}
- #inicio::before{background:linear-gradient(#0c1828c4,#0c182880 52%,#0c182800 74%)}
- .lema{margin-block:26px auto;padding:0}.lema p{font-size:17px}
- .mundos{align-self:stretch}.mundos button{flex:1;padding-inline:10px}
- ol{grid-template-columns:minmax(0,1fr)}ol li{display:grid;grid-template-columns:64px 1fr;gap:4px 18px}ol svg{grid-row:span 2;margin:0}
- details{padding-inline:16px}
+footer{padding:calc(var(--b)*1.7) max(5vw,20px) calc(var(--b)*1.2);font-size:15px;color:#e4e6ea}
+footer div{max-width:1180px;margin:auto;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;background:#0b0c10e6;padding:16px 22px}
+
+@media(max-width:960px){
+ ol{grid-template-columns:minmax(0,1fr);margin-top:40px;gap:34px}
+ ol li{height:auto;margin:0;padding:0;display:grid;grid-template-columns:84px 1fr;column-gap:20px;align-items:start}
+ ol canvas{width:80px;height:80px;margin:0;grid-row:span 2}ol p{margin:0}
+ .dudas,.datos{grid-template-columns:minmax(0,1fr)}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:700px){
+ :root{--b:48px}
+ nav a:not(.boton){display:none}
+ #inicio{padding-bottom:26px}
+ #inicio::before{background:linear-gradient(#0a1526d9,#0a1526a6 52%,#0a152600 78%)}
+ .lema{margin-block:34px auto;padding:0;gap:16px}.lema p{font-size:17px}
+ .mundos{align-self:stretch}.mundos span{display:none}.mundos button{flex:1}
+ .cueva{padding-top:calc(var(--b)*3.4)}
+ .antorcha{display:none}.antorcha.fija{display:block}
+}
+@container(max-width:640px){
+ .ancho{display:none}
+ .juego{height:560px}
+ .lado{inset:0 0 auto 0;width:auto;height:64px;flex-direction:row;padding:6px;border:0;border-bottom:3px solid #ffffff2e}
+ .lado b{display:none}.lado button{flex:1;justify-content:center}
+ .zona{inset:64px 0 0;padding:24px 12px 12px}
+ .mando{grid-template-columns:minmax(0,1fr);gap:12px}
+ .ficha{padding:22px 18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.antorcha::before{animation:none}}
 </style>
 </head>
 <body>
@@ -93,79 +152,117 @@ footer a{color:#fff}
   <symbol id="bajar" viewBox="0 0 20 20"><path fill="currentColor" d="M8 1h4v7h5v2h-2v2h-2v2h-2v2H9v-2H7v-2H5v-2H3V8h5zM2 17h16v2H2z"/></symbol>
   <symbol id="play" viewBox="0 0 20 20"><path fill="currentColor" d="M4 2h3v2h3v2h3v2h3v4h-3v2h-3v2H7v2H4z"/></symbol>
   <symbol id="llave" viewBox="0 0 20 20"><path fill="currentColor" fill-rule="evenodd" d="M2 5h8v3h9v7h-3v-3h-2v3h-3v-3h-1v3H2zm3 3v4h2V8z"/></symbol>
-  <symbol id="mods" viewBox="0 0 20 20"><path fill="currentColor" d="M2 2h7v7H2zM11 2h7v7h-7zM2 11h7v7H2zM11 11h7v7h-7z"/></symbol>
-  <symbol id="mundo" viewBox="0 0 20 20"><path fill="currentColor" d="M1 8h18v3h-2v2h-2v2h-2v2h-2v2H9v-2H7v-2H5v-2H3v-2H1zM8 1h4v2h2v4H6V3h2z"/></symbol>
-  <symbol id="pieza" viewBox="0 0 20 20"><path fill="currentColor" d="M2 6h5V2h5v4h6v6h-3v2h3v5H2v-5h3v-4H2z"/></symbol>
+  <symbol id="cambia" viewBox="0 0 20 20"><path fill="currentColor" d="M2 7h16v2h-2v2h-2v2h-2v2H8v-2H6v-2H4V9H2z"/></symbol>
 </svg>
 
 <header id="inicio">
-  <canvas id="escena" aria-hidden="true"></canvas>
+  <canvas class="escena" aria-hidden="true"></canvas>
   <nav aria-label="Secciones">
-    <b><img src="img/cubo.png" width="38" height="38" alt="">Launcher</b>
-    <a href="#pasos">Instalar</a><a href="#menu">El menú</a><a href="#dudas">Dudas</a>
+    <b><img src="img/cubo.png" width="40" height="40" alt="">Launcher</b>
+    <a href="#pasos">Instalar</a><a href="#prueba">Pruébalo</a><a href="#dudas">Dudas</a>
   </nav>
   <div class="lema">
     <h1>Un código y ya estás jugando</h1>
     <p>Este launcher vive dentro de tu Minecraft. Canjea el código de tu sesión, pulsa JUGAR y los mods se instalan y se actualizan solos.</p>
-    <a class="boton" href="https://github.com/piruchraul-max/launcher-modpacks/releases/latest/download/Instalar.bat"><svg width="26" height="26" aria-hidden="true"><use href="#bajar"/></svg>Descargar</a>
+    <a class="boton" href="https://github.com/piruchraul-max/launcher-modpacks/releases/latest/download/Instalar.bat"><svg width="28" height="28" aria-hidden="true"><use href="#bajar"/></svg>Descargar</a>
     <p class="nota">Gratis para Windows, con Minecraft 1.21.1 y Fabric<span id="version"></span></p>
   </div>
-  <div class="mundos" role="group" aria-label="Fondo según la sesión">
+  <div class="mundos" role="group" aria-label="Mundo de la página">
+    <span>Elige un mundo</span>
     <button type="button" data-tema="universal" aria-pressed="true">Universal</button>
     <button type="button" data-tema="quiu" aria-pressed="false">MindsSafio</button>
   </div>
 </header>
 
+<div id="abajo">
+<canvas id="terreno" aria-hidden="true"></canvas>
 <main>
-<section class="banda" id="pasos">
-  <h2>Instálalo en cuatro pasos</h2>
-  <ol>
-    <li><svg aria-hidden="true"><use href="#pieza"/></svg><h3>Pon Fabric</h3><p>Instala <a href="https://fabricmc.net/use/installer/">Fabric</a> para Minecraft 1.21.1. Si ya lo tienes, salta este paso.</p></li>
-    <li><svg aria-hidden="true"><use href="#bajar"/></svg><h3>Abre el instalador</h3><p>Con Minecraft cerrado, abre <code>Instalar.bat</code>. Pone el launcher en tu carpeta de mods.</p></li>
-    <li><svg aria-hidden="true"><use href="#llave"/></svg><h3>Canjea tu código</h3><p>Abre Minecraft con el perfil de Fabric, entra en Código y escribe el que te dieron.</p></li>
-    <li><svg aria-hidden="true"><use href="#play"/></svg><h3>Pulsa JUGAR</h3><p>El juego se cierra y se abre con tu sesión. La primera vez puede tardar unos minutos.</p></li>
-  </ol>
+<section class="cueva" id="pasos">
+  <i class="antorcha fija" style="right:max(6vw,calc(50% - 540px));top:calc(var(--b)*3)"></i>
+  <i class="antorcha" style="left:calc(50% + 200px);top:calc(var(--b)*4.6)"></i>
+  <div>
+    <h2>Instálalo en cuatro pasos</h2>
+    <ol>
+      <li style="--n:0"><canvas data-item="tela" width="12" height="12" aria-hidden="true"></canvas><h3>Pon Fabric</h3><p>Instala <a href="https://fabricmc.net/use/installer/">Fabric</a> para Minecraft 1.21.1. Si ya lo tienes, salta este paso.</p></li>
+      <li style="--n:1"><canvas data-item="cofre" width="12" height="12" aria-hidden="true"></canvas><h3>Abre el instalador</h3><p>Con Minecraft cerrado, abre <code>Instalar.bat</code>. Pone el launcher en tu carpeta de mods.</p></li>
+      <li style="--n:2"><canvas data-item="llave" width="12" height="12" aria-hidden="true"></canvas><h3>Canjea tu código</h3><p>Abre Minecraft con el perfil de Fabric, entra en Código y escribe el que te dieron.</p></li>
+      <li style="--n:3"><canvas data-item="pico" width="12" height="12" aria-hidden="true"></canvas><h3>Pulsa JUGAR</h3><p>El juego se cierra y se abre con tu sesión. La primera vez puede tardar unos minutos.</p></li>
+    </ol>
+  </div>
 </section>
 
-<section class="banda" id="menu">
-  <div class="dos">
-    <div class="marco"><img id="captura" src="img/menu-universal.jpg" width="1280" height="720" alt="Menú del launcher con el fondo universal: islas flotantes, un molino y el botón JUGAR"></div>
-    <div>
-      <h2>Cada sesión trae su mundo</h2>
-      <ul>
-        <li><svg aria-hidden="true"><use href="#mundo"/></svg><div><b>Fondos vivos</b><span>El menú cambia con la sesión que elijas. MindsSafio abre la dimensión Quiu, con sus criaturas.</span></div></li>
-        <li><svg aria-hidden="true"><use href="#mods"/></svg><div><b>Todo separado</b><span>Cada sesión guarda sus propios mods, mundos y ajustes.</span></div></li>
-        <li><svg aria-hidden="true"><use href="#bajar"/></svg><div><b>Siempre al día</b><span>Al pulsar JUGAR descarga solo lo que haya cambiado y te enseña cuánto falta.</span></div></li>
-      </ul>
+<section class="cueva" id="prueba">
+  <i class="antorcha fija" style="right:max(6vw,calc(50% - 540px));top:calc(var(--b)*3)"></i>
+  <i class="antorcha" style="left:max(0px,calc(50% - 690px));top:58%"></i>
+  <i class="antorcha" style="right:max(0px,calc(50% - 690px));top:58%"></i>
+  <div>
+    <h2>Pruébalo antes de bajarlo</h2>
+    <p class="sub">Así se ve dentro de Minecraft. Cambia de sesión, mete un código o pulsa JUGAR: no descarga nada.</p>
+    <div class="ventana">
+      <div class="barra"><img src="img/cubo.png" width="20" height="20" alt="">Minecraft 1.21.1<i>Demostración<span class="ancho">: no descarga nada</span></i></div>
+      <div class="juego">
+        <canvas class="escena" aria-hidden="true"></canvas>
+        <div class="lado" role="tablist" aria-label="Menú del launcher">
+          <b><img src="img/cubo.png" width="44" height="44" alt="">Launcher</b>
+          <button type="button" role="tab" id="t-jugar" aria-controls="z-jugar" aria-selected="true"><svg aria-hidden="true"><use href="#play"/></svg>Jugar</button>
+          <button type="button" role="tab" id="t-codigo" aria-controls="z-codigo" aria-selected="false"><svg aria-hidden="true"><use href="#llave"/></svg>Código</button>
+        </div>
+        <div class="zona" id="z-jugar" role="tabpanel" aria-labelledby="t-jugar">
+          <div class="cabeza"><strong id="titulo">Aldea Cooperativa</strong><img id="logo" src="img/logo-mindssafio.png" alt="MindsSafio" hidden><span id="noticia">Temporada nueva este viernes</span></div>
+          <div class="mando">
+            <div class="carga" id="carga" hidden><p><span id="que" role="status"></span><span id="cuanto"></span></p><div><i id="lleno"></i></div></div>
+            <button type="button" class="tarjeta" id="sesion"><span><span id="nombre">Aldea Cooperativa</span><small id="estado">Lista para jugar</small></span><svg aria-hidden="true"><use href="#cambia"/></svg></button>
+            <button type="button" class="boton" id="jugar"><svg width="28" height="28" aria-hidden="true"><use href="#play"/></svg>JUGAR</button>
+          </div>
+        </div>
+        <form class="zona" id="z-codigo" role="tabpanel" aria-labelledby="t-codigo" hidden>
+          <div class="ficha"><strong>Canjear código</strong><label for="codigo">Escribe el código que te dieron. En esta demostración sirve cualquiera.</label><input id="codigo" name="codigo" autocomplete="off" spellcheck="false" maxlength="24" required><button class="boton">Continuar</button></div>
+        </form>
+      </div>
+    </div>
+    <div class="datos">
+      <div><h3>Fondos vivos</h3><p>El menú cambia con la sesión que elijas. MindsSafio abre la dimensión Quiu, con sus criaturas.</p></div>
+      <div><h3>Todo separado</h3><p>Cada sesión guarda sus propios mods, mundos y ajustes, sin mezclarse con los tuyos.</p></div>
+      <div><h3>Siempre al día</h3><p>Al pulsar JUGAR descarga solo lo que haya cambiado y te enseña cuánto falta.</p></div>
     </div>
   </div>
 </section>
 
-<section class="banda" id="dudas">
-  <h2>Dudas frecuentes</h2>
-  <div>
-    <details open><summary>¿Dónde consigo un código?</summary><p>Te lo da quien organiza la sesión a la que quieres entrar. Sin código, el launcher se instala, pero no abre ninguna.</p></details>
-    <details><summary>Me sale «Actualización obligatoria»</summary><p>Hay una versión nueva del launcher. Pulsa ACTUALIZAR: el juego se cierra y se abre solo. Si falla, revisa tu internet y pulsa REINTENTAR, o vuelve a abrir el instalador con Minecraft cerrado.</p></details>
-    <details><summary>¿Se borran mis mundos o mis otros mods?</summary><p>No. Cada sesión tiene su carpeta dentro de <code>.minecraft\instancias</code>, aparte de lo tuyo.</p></details>
-    <details><summary>¿Puedo instalarlo a mano?</summary><p>Sí. Descarga <a href="https://github.com/piruchraul-max/launcher-modpacks/releases/latest/download/launcher.jar">launcher.jar</a> y ponlo en <code>.minecraft\mods</code> con Minecraft cerrado. Si ya había un launcher nuestro en esa carpeta, quítalo primero para no tener dos.</p></details>
-    <details><summary>El instalador dice que no encontró Minecraft</summary><p>Abre Minecraft una vez para que se cree su carpeta, ciérralo y prueba de nuevo.</p></details>
+<section class="cueva" id="dudas">
+  <i class="antorcha fija" style="right:max(6vw,calc(50% - 540px));top:calc(var(--b)*2.2)"></i>
+  <i class="antorcha" style="left:max(4vw,calc(50% - 540px));top:72%"></i>
+  <div class="dudas">
+    <div>
+      <h2>Dudas frecuentes</h2>
+      <p>¿Listo para entrar? El mismo instalador sirve para ponerlo por primera vez y para repararlo.</p>
+      <a class="boton" href="https://github.com/piruchraul-max/launcher-modpacks/releases/latest/download/Instalar.bat"><svg width="28" height="28" aria-hidden="true"><use href="#bajar"/></svg>Descargar</a>
+    </div>
+    <div class="lista">
+      <details open><summary>¿Dónde consigo un código?</summary><p>Te lo da quien organiza la sesión a la que quieres entrar. Sin código, el launcher se instala, pero no abre ninguna.</p></details>
+      <details><summary>Me sale «Actualización obligatoria»</summary><p>Hay una versión nueva del launcher. Pulsa ACTUALIZAR: el juego se cierra y se abre solo. Si falla, revisa tu internet y pulsa REINTENTAR, o vuelve a abrir el instalador con Minecraft cerrado.</p></details>
+      <details><summary>¿Se borran mis mundos o mis otros mods?</summary><p>No. Cada sesión tiene su carpeta dentro de <code>.minecraft\instancias</code>, aparte de lo tuyo.</p></details>
+      <details><summary>¿Puedo instalarlo a mano?</summary><p>Sí. Descarga <a href="https://github.com/piruchraul-max/launcher-modpacks/releases/latest/download/launcher.jar">launcher.jar</a> y ponlo en <code>.minecraft\mods</code> con Minecraft cerrado. Si ya había un launcher nuestro en esa carpeta, quítalo primero para no tener dos.</p></details>
+      <details><summary>El instalador dice que no encontró Minecraft</summary><p>Abre Minecraft una vez para que se cree su carpeta, ciérralo y prueba de nuevo.</p></details>
+    </div>
   </div>
 </section>
 </main>
-
 <footer><div>
   <p>Launcher de Modpacks, por FepiAnimations. <a href="https://github.com/piruchraul-max/launcher-modpacks/releases">Todas las versiones</a></p>
   <p>Proyecto de fans. No es un producto oficial de Minecraft ni está aprobado por Mojang o Microsoft.</p>
 </div></footer>
+</div>
 
 <script src="temas.js"></script>
 <script>
 {
-// La misma escena que dibuja el launcher (Escena.java): un lienzo de 640x360 que cubre la portada.
-const lienzo=document.getElementById('escena'),g=lienzo.getContext('2d'),quieto=matchMedia('(prefers-reduced-motion: reduce)');
+const $=i=>document.getElementById(i),quieto=matchMedia('(prefers-reduced-motion: reduce)');
+let tema='universal';
+
+// ---- la escena del launcher (Escena.java), en la portada y en la demostración
 const PIEZAS={universal:['lejos','cerca','aspas','globo','nube1','nube2','pajaro'],quiu:['lejos','cerca','largo','abanicos','ave','cuerda']},hechas={};
 const S=Math.sin,mod=(a,b)=>((a%b)+b)%b,azar=(i,j)=>{const v=S(i*127.1+j*311.7)*43758.5453;return v-Math.floor(v)};
-let tema='universal',antes=null,cambio=-9,rx=0,ry=0,mx=0,my=0,visible=true,ultimo=0,k=1;
+let g,antes=null,cambio=-9,rx=0,ry=0,mx=0,my=0,ultimo=0;
 function carga(n){
   if(hechas[n])return hechas[n];
   const e=hechas[n]={img:{},m:TEMAS[n],lista:false};
@@ -200,28 +297,112 @@ quiu(e,t){
   }
   for(let i=0;i<34;i++){const p=mod(t*(.02+.02*azar(i,1))+azar(i,2),1);mota(415+azar(i,3)*150+S(t*.5+i)*10+qx,290-p*280+qy,1+azar(i,4),Math.min(1,Math.min(p,1-p)*6)*(.45+.4*S(t*2+i)),'#fff3c2')}
 }};
+const lienzos=[...document.querySelectorAll('.escena')].map(c=>({c,g:c.getContext('2d'),ve:true}));
 function pinta(t){
-  const w=lienzo.width,h=lienzo.height,F=.35,va=t-cambio,sale=antes&&(va<F||!carga(tema).lista),e=carga(sale?antes:tema);
-  if(antes&&!carga(tema).lista)cambio=Math.max(cambio,t-F); // espera a oscuras a que lleguen las imágenes
+  const F=.35,va=t-cambio,listo=carga(tema).lista,sale=antes&&(va<F||!listo),e=carga(sale?antes:tema);
+  if(antes&&!listo)cambio=Math.max(cambio,t-F); // espera a oscuras a que lleguen las imágenes
   if(!e.lista)return;
-  const s=Math.max(w/640,h/360),ancho=640*s;
-  // en pantallas altas se ve la parte derecha, donde está lo interesante
-  g.setTransform(s,0,0,s,(w-ancho)*(w<h?.8:.5),h-360*s);g.imageSmoothingQuality='high';DIBUJO[sale?antes:tema](e,t);
-  const n=sale?Math.min(1,va/F):antes?1-(va-F)/F:0;if(n>0){g.setTransform(1,0,0,1,0,0);mota(0,0,w,n,'#0a1016',h)}
+  for(const l of lienzos){
+    if(!l.ve)continue;g=l.g;const w=l.c.width,h=l.c.height,s=Math.max(w/640,h/360);
+    g.setTransform(s,0,0,s,(w-640*s)*(w<h?.8:.5),h-360*s);g.imageSmoothingQuality='high';DIBUJO[sale?antes:tema](e,t);
+    const n=sale?Math.min(1,va/F):antes?1-(va-F)/F:0;if(n>0){g.setTransform(1,0,0,1,0,0);mota(0,0,w,n,'#0a1016',h)}
+  }
 }
-function mide(){k=Math.min(2,devicePixelRatio||1);lienzo.width=lienzo.clientWidth*k;lienzo.height=lienzo.clientHeight*k;if(quieto.matches)pinta(cambio+1)}
-const tam=new ResizeObserver(mide);tam.observe(lienzo);
-const veo=new IntersectionObserver(x=>{visible=x[0].isIntersecting});veo.observe(lienzo);
+const tam=new ResizeObserver(()=>{const k=Math.min(2,devicePixelRatio||1);for(const{c}of lienzos){c.width=c.clientWidth*k;c.height=c.clientHeight*k}if(quieto.matches)pinta(cambio+1)});
+const veo=new IntersectionObserver(x=>x.forEach(v=>{lienzos.find(l=>l.c===v.target).ve=v.isIntersecting}));
+lienzos.forEach(l=>{tam.observe(l.c);veo.observe(l.c)});
 addEventListener('pointermove',x=>{mx=x.clientX/innerWidth*2-1;my=x.clientY/innerHeight*2-1});
-const paso=ms=>{const t=ms/1000,dt=Math.min(.1,t-ultimo);ultimo=t;if(visible&&!quieto.matches){rx+=(mx-rx)*Math.min(1,dt*4);ry+=(my-ry)*Math.min(1,dt*4);pinta(t)}requestAnimationFrame(paso)};
+const paso=ms=>{const t=ms/1000,dt=Math.min(.1,t-ultimo);ultimo=t;if(!quieto.matches){rx+=(mx-rx)*Math.min(1,dt*4);ry+=(my-ry)*Math.min(1,dt*4);pinta(t)}requestAnimationFrame(paso)};
 carga(tema);requestAnimationFrame(paso);
-const foto=document.getElementById('captura'),FOTO={universal:['img/menu-universal.jpg','Menú del launcher con el fondo universal: islas flotantes, un molino y el botón JUGAR'],quiu:['img/menu-mindssafio.jpg','Menú del launcher con MindsSafio elegido: la dimensión Quiu, sus criaturas y el botón JUGAR']};
-document.querySelectorAll('[data-tema]').forEach(b=>b.onclick=()=>{
-  if(b.dataset.tema===tema)return;antes=quieto.matches?null:tema;tema=b.dataset.tema;cambio=ultimo;
-  document.querySelectorAll('[data-tema]').forEach(o=>o.setAttribute('aria-pressed',o===b));[foto.src,foto.alt]=FOTO[tema];if(carga(tema).lista&&quieto.matches)pinta(cambio+1);
-});
+
+// ---- el terreno: bloques de 16x16 hechos aquí mismo, cuevas detrás de cada sección y luz de antorcha
+const TONOS={
+  universal:{hierba:['#7cc043','#6aad38','#8fd152','#5b9930'],tierra:['#8a6041','#795236','#9b7050','#6a4730'],piedra:['#7f8388','#74787d','#8c9095','#686c71'],honda:['#4b4e59','#41444e','#575a66','#373a43']},
+  quiu:{hierba:['#c9b84a','#b5a33d','#dccb60','#9c8b32'],tierra:['#8d5638','#7b4830','#a16746','#6a3c28'],piedra:['#8d7768','#80695b','#9b8576','#715c50'],honda:['#54424c','#483841','#624e59','#3c2e37']}};
+const MENAS=[['#2a2c31','#3b3e45'],['#e0b596','#c4916f'],['#ffd94f','#f0ab22'],['#ff4a3a','#b81f16'],['#7df5e6','#2fc4b6'],['#4ff08d','#1ea857']];
+const rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+function textura(cual,v,T){ // devuelve 256 colores
+  const o=[],P=(T[cual]||T.piedra).map(rgb),mena=/^m\d/.test(cual)?MENAS[+cual[1]].map(rgb):0,base=mena?(+cual[2]?T.honda:T.piedra).map(rgb):P;
+  for(let y=0;y<16;y++)for(let x=0;x<16;x++){
+    let r=azar(x+v*31,y+v*17+3);const raya=azar((x>>2)+v*7,y+v*5);
+    let c=base[cual==='tierra'||cual==='hierba'?(r*4)|0:((r*.35+raya*.65)*4)|0];
+    if(cual==='hierba')c=y<4+((azar(x+v*3,9)*3)|0)?P[(r*4)|0]:T.tierra.map(rgb)[(r*4)|0].map(n=>n*(y<8?.8:1));
+    if(cual==='madre'){r=azar((x>>1)+v*9,(y>>1)+v*4);const n=r<.3?34:r<.55?62:r<.8?96:128;c=[n,n,n+3]}
+    if(mena)for(let i=0;i<5;i++){const a=[1,9,5,11,2][i]+azar(i*7+v,31)*3,b=[2,1,6,9,11][i]+azar(i*5+v,57)*2,dx=x-(a|0),dy=y-(b|0);if(dx>=0&&dx<4&&dy>=0&&dy<3&&!(dx===3&&dy===0)&&!(dx===0&&dy===2))c=mena[dx+dy>2?1:0]}
+    o.push(c);
+  }
+  return o;
+}
+const ANT=['......','.yyo..','.ywy..','.oyo..','..mm..','..mn..','..mn..','..mn..','..mn..','..mn..'],ANTC={y:'#ffd447',o:'#ff9a26',w:'#fffbe0',m:'#a5743c',n:'#744d25'};
+function terreno(){
+  const caja=$('abajo'),c=$('terreno'),B=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--b')),p=B/16,W=Math.ceil(caja.clientWidth/p),H=Math.ceil(caja.clientHeight/p);
+  if(!W||!H)return;c.width=W;c.height=H;c.style.width=W*p+'px';c.style.height=H*p+'px';
+  const y0=caja.getBoundingClientRect().top,q=c.getContext('2d'),im=q.createImageData(W,H),D=im.data,T=TONOS[tema],mem={},nx=Math.ceil(W/16),ny=Math.ceil(H/16);
+  const tex=(k,v)=>mem[k+v]||(mem[k+v]=textura(k,v,T));
+  const cu=[...document.querySelectorAll('.cueva')].map(s=>{const r=s.getBoundingClientRect(),d=s.lastElementChild.getBoundingClientRect();return{a:(r.top-y0)/B,b:(r.bottom-y0)/B,i:d.left/B,d:d.right/B}});
+  const esc=caja.clientWidth>960?[...document.querySelectorAll('#pasos li')].map(l=>{const r=l.getBoundingClientRect();return{x:Math.floor((r.left+4)/B),y:Math.round((r.bottom-y0)/B)}}):[];
+  const pie=(document.querySelector('footer').getBoundingClientRect().top-y0)/B;
+  const hueco=(x,y)=>{
+    const o=(n,k)=>azar(Math.floor(x/(2+k%2)),n)*1.9|0;
+    for(const[i,s]of cu.entries()){
+      if(y<Math.round(s.a)+1+o(i,0)||y>=Math.round(s.b)-1-(azar(x>>1,i+9)*1.5|0))continue;
+      if(nx>17){const m=azar(y>>1,i+4)*1.8|0;if(x<Math.floor(s.i)-2-m+1||x>Math.ceil(s.d)+1+m-1)continue}
+      if(!i&&esc.length){const l=esc.filter(e=>x>=e.x).pop()||esc[0];if(y>=l.y)continue}
+      return true}
+    return false};
+  const que=(x,y)=>{
+    if(!y)return'hierba';const r=azar(x,y+50),j=azar(x>>1,77)*2|0;
+    if(y>=pie+(azar(x,3)*1.6|0))return'madre';
+    if(y<cu[1].a+j)return'tierra';
+    const hondo=y>=cu[2].a+j;
+    return r<.085?'m'+[[0,1,1,2],[2,3,4,5]][+hondo][azar(x+9,y)*4|0]+ +hondo:hondo?'honda':'piedra'};
+  const luces=[...document.querySelectorAll('.antorcha')].filter(a=>a.offsetParent).map(a=>{const r=a.getBoundingClientRect();return[Math.round((r.left+B*.32)/p),Math.round((r.top-y0+B*.2)/p)]});
+  for(let by=0;by<ny;by++)for(let bx=0;bx<nx;bx++){
+    const h=by&&hueco(bx,by),tipo=que(bx,by),t=tex(h&&/^m\d/.test(tipo)?(tipo[2]>0?'honda':'piedra'):tipo,azar(bx,by)*4|0),sombra=h&&!hueco(bx,by-1),lado=h&&!hueco(bx-1,by);
+    for(let y=0;y<16;y++)for(let x=0;x<16;x++){
+      const X=bx*16+x,Y=by*16+y;if(X>=W||Y>=H)continue;
+      let L=0;for(const[a,b]of luces){const d=Math.hypot(X-a,Y-b)/190;if(d<1)L=Math.max(L,1-d)}
+      L=Math.round(Math.pow(L,1.6)*12)/12; // la luz va por escalones, como en el juego
+      const dia=Math.max(0,1-Y/70);let k=h?.27+.3*L:.72+.4*Math.max(L,dia);
+      if(sombra&&y<5)k*=.62;if(lado&&x<3)k*=.75;if(!h&&(y===0||x===0))k*=.86;
+      const o=t[y*16+x],i=(Y*W+X)*4;D[i]=o[0]*k*(1+L*.16);D[i+1]=o[1]*k;D[i+2]=o[2]*k*(1-L*.2);D[i+3]=255;
+    }
+  }
+  q.putImageData(im,0,0);
+  for(const[a,b]of luces)ANT.forEach((f,y)=>[...f].forEach((k,x)=>{if(ANTC[k]){q.fillStyle=ANTC[k];q.fillRect(a-2+x,b-2+y,1,1)}}));
+}
+let espera;const suelo=new ResizeObserver(()=>{clearTimeout(espera);espera=setTimeout(terreno,60)});suelo.observe($('abajo'));
+
+// ---- objetos de los pasos
+const ITEMS={
+ tela:[{a:'#6f5d40',b:'#f0e2bf',c:'#d2bd8f',d:'#a98f60'},'............|...aaaaaa...|..abbbbbba..|..abccccba..|..abcbbcba..|..abccccba..|..abbbbbba..|..accccccd..|..abbbbbbdd.|..acccccccd.|...aaaaaaaa.|............'],
+ cofre:[{a:'#3a2410',b:'#c0853b',c:'#99642a',d:'#dfe4ea',e:'#7d848f'},'............|.aaaaaaaaaa.|.abbbbbbbba.|.abccccccba.|.aaaaddaaaa.|.abbbdebbba.|.abccddccba.|.abbbbbbbba.|.abccccccba.|.abbbbbbbba.|.aaaaaaaaaa.|............'],
+ llave:[{a:'#6b4700',b:'#ffdc55',c:'#e0a41c'},'............|............|..aaaa......|.abbbba.....|.abaaba.....|.abaabaaaaa.|.abbbbbbbbba|.accccccbcba|..aaaa.abaa.|.......aba..|........a...|............'],
+ pico:[{a:'#0d3b3a',b:'#a8f8ee',c:'#38cfc2',d:'#a06c36',e:'#5a3818'},'...aaaaa....|..abbbbca...|...aaaacca..|.....edeaca.|....ede.aba.|...ede..aba.|..ede...aca.|.ede....aca.|ede......a..|de..........|............|............']};
+document.querySelectorAll('[data-item]').forEach(c=>{const[P,d]=ITEMS[c.dataset.item],q=c.getContext('2d');d.split('|').forEach((f,y)=>[...f].forEach((k,x)=>{if(P[k]){q.fillStyle=P[k];q.fillRect(x,y,1,1)}}))});
+
+// ---- demostración
+const SESION={universal:['Aldea Cooperativa','Temporada nueva este viernes'],quiu:['MindsSafio','Bienvenido al servidor']},FASES=['Comprobando mods','Descargando mods','Preparando tu sesión'];
+let reloj=0;
+function reposo(){clearInterval(reloj);reloj=0;$('carga').hidden=true;$('jugar').disabled=false;$('estado').textContent='Lista para jugar'}
+function sesion(){const[n,a]=SESION[tema],q=tema==='quiu';$('titulo').textContent=$('nombre').textContent=n;$('noticia').textContent=a;$('titulo').hidden=q;$('logo').hidden=!q;reposo()}
+function pon(n){
+  if(n===tema)return;antes=quieto.matches?null:tema;tema=n;cambio=ultimo;document.documentElement.dataset.tema=n;
+  document.querySelectorAll('[data-tema]').forEach(o=>o.setAttribute('aria-pressed',o.dataset.tema===n));
+  sesion();terreno();if(carga(n).lista&&quieto.matches)pinta(cambio+1);
+}
+function pestana(n){for(const k of['jugar','codigo']){$('t-'+k).setAttribute('aria-selected',k===n);$('z-'+k).hidden=k!==n}}
+document.querySelectorAll('button[data-tema]').forEach(b=>b.onclick=()=>pon(b.dataset.tema));
+$('sesion').onclick=()=>pon(tema==='quiu'?'universal':'quiu');
+$('t-jugar').onclick=()=>pestana('jugar');$('t-codigo').onclick=()=>{pestana('codigo');$('codigo').focus({preventScroll:true})};
+$('z-codigo').onsubmit=e=>{e.preventDefault();e.target.reset();pestana('jugar');reposo();$('estado').textContent='Código aceptado';$('jugar').focus({preventScroll:true})};
+$('jugar').onclick=()=>{
+  let n=0;$('jugar').disabled=true;$('carga').hidden=false;$('estado').textContent='Actualizando';
+  const pone=()=>{$('lleno').style.width=n+'%';$('cuanto').textContent=Math.round(n)+' %';const f=FASES[n<15?0:n<85?1:2];if($('que').textContent!==f)$('que').textContent=f};pone();
+  reloj=setInterval(()=>{n=Math.min(100,n+1+Math.random()*2.4);pone();if(n===100){clearInterval(reloj);$('que').textContent='Listo: aquí se abriría tu Minecraft';$('estado').textContent='Lista para jugar';$('jugar').disabled=false}},50);
+};
 // versión publicada; si GitHub no contesta, no se muestra
-fetch('https://api.github.com/repos/piruchraul-max/launcher-modpacks/releases/latest').then(r=>r.ok?r.json():null).then(v=>{if(v&&v.tag_name)document.getElementById('version').textContent=' · versión '+v.tag_name.replace(/^v/,'')}).catch(()=>{});
+fetch('https://api.github.com/repos/piruchraul-max/launcher-modpacks/releases/latest').then(r=>r.ok?r.json():null).then(v=>{if(v&&v.tag_name)$('version').textContent=' · versión '+v.tag_name.replace(/^v/,'')}).catch(()=>{});
 }
 </script>
 </body>
