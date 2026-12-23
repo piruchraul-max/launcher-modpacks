@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Launcher de Modpacks</title>
+<meta name="description" content="Launcher gratuito para Minecraft 1.21.1: canjea tu código, pulsa JUGAR y los mods de tu sesión se instalan y se actualizan solos.">
+<meta property="og:title" content="Launcher de Modpacks">
+<meta property="og:description" content="Canjea tu código, pulsa JUGAR y los mods se instalan solos.">
+<meta property="og:image" content="https://piruchraul-max.github.io/launcher-modpacks/img/menu-universal.jpg">
+<link rel="icon" href="img/cubo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--noche:#101a2b;--ink:#1c2a22;--suave:#4b5d50;--tierra:#6b4429;--tierra2:#4a2e1b;--hierba:#80bf48;--boton:#23a35a;--crema:#fbf3df}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--crema);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Jersey 15",Rubik,sans-serif;font-weight:400;line-height:.98;margin:0;text-wrap:balance}
+h1{font-size:clamp(50px,6.6vw,84px)}h2{font-size:clamp(42px,5vw,62px)}h3{font-size:31px;margin-bottom:6px}
+p{margin:0}img{max-width:100%;height:auto;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #ffd34d;outline-offset:3px}
+.banda{padding:clamp(48px,6.5vw,96px) max(5vw,18px)}
+.banda>*{max-width:1180px;margin-inline:auto}
+
+/* portada */
+#inicio{position:relative;height:clamp(620px,100svh,940px);color:#fff;overflow:hidden;background:#6fa9dc;display:flex;flex-direction:column;padding:22px max(5vw,18px) 34px}
+#escena{position:absolute;inset:0;width:100%;height:100%}
+#inicio::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#0c1828b8,#0c182870 38%,#0c182800 66%)}
+#inicio>:not(canvas){position:relative;z-index:2}
+nav{display:flex;align-items:center;gap:26px;font-weight:500}
+nav b{display:flex;align-items:center;gap:10px;font:400 33px "Jersey 15",Rubik,sans-serif;margin-right:auto}
+nav a{color:#fff;text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.lema{margin-block:auto;max-width:540px;display:grid;justify-items:start;gap:18px;text-shadow:0 2px 10px #0c182899;padding-bottom:6vh}
+.lema h1{text-shadow:0 4px 0 #0c1828}
+.lema p{font-size:19px}
+.boton{display:inline-flex;align-items:center;gap:14px;min-height:62px;padding:10px 32px 14px;background:linear-gradient(#35c473,#1f9a53);color:#fff;font:400 34px "Jersey 15",Rubik,sans-serif;text-decoration:none;text-shadow:0 2px 0 #0d5c30;box-shadow:inset 0 3px 0 #8cf0b5,inset 0 -7px 0 #0f6b38,0 0 0 4px #07140d;margin:8px 4px}
+.boton:hover{background:linear-gradient(#46d984,#25ac5e)}
+.boton:active{box-shadow:inset 0 5px 0 #0f6b38,0 0 0 4px #07140d;padding-block:13px 11px}
+.lema .nota{font-size:15px}
+.mundos{display:flex;align-self:flex-end;background:#0e1828ea;padding:6px;gap:6px}
+.mundos button{border:0;background:none;color:#c4d0dc;min-height:46px;padding:8px 20px;font-weight:500}
+.mundos button:hover{color:#fff}
+.mundos button[aria-pressed=true]{background:#24594a;color:#fff;box-shadow:inset 4px 0 0 #3ddc84}
+
+/* pasos: la tierra que hay debajo de la hierba */
+#pasos{background:var(--tierra);color:#fff;position:relative;padding-top:clamp(72px,8vw,120px)}
+#pasos::before{content:"";position:absolute;top:0;left:0;right:0;max-width:none;height:32px;background:conic-gradient(from 90deg at 16px 16px,#0000 75%,#5f9a35 0) 0 8px/64px 32px,linear-gradient(#80bf48 14px,#5f9a35 14px 20px,#0000 20px)}
+ol{list-style:none;padding:0;margin:clamp(26px,4vw,48px) auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+li svg{display:block}
+ol svg{width:64px;height:64px;padding:14px;background:var(--tierra2);color:#ffd34d;margin-bottom:16px;box-shadow:inset 0 3px 0 #ffffff26,inset 0 -4px 0 #0004}
+ol p{color:#f3e3d0}ol a{color:#ffdf80}
+code{background:#0003;padding:2px 7px;overflow-wrap:anywhere;font-size:.94em}
+
+/* el menú */
+#menu{background:var(--crema)}
+.dos{display:grid;grid-template-columns:1.7fr 1fr;gap:clamp(26px,4vw,60px);align-items:center}
+.marco{position:relative;box-shadow:0 0 0 6px var(--noche),14px 18px 0 6px #1c2a2226}
+.marco img{width:100%}
+.dos ul{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:20px}
+.dos li{display:grid;grid-template-columns:30px 1fr;gap:14px}
+.dos li svg{width:28px;height:28px;margin-top:1px;color:var(--boton)}
+.dos li span{display:block;color:var(--suave)}
+
+/* dudas */
+#dudas{background:#cfe8b4}
+#dudas div{margin-top:clamp(20px,3vw,36px);display:grid;gap:10px}
+details{background:#f7fbef;padding:4px 22px}
+summary{cursor:pointer;font-weight:500;font-size:19px;padding:15px 0}
+details p{color:var(--suave);padding-bottom:20px;max-width:72ch}
+details a{color:#14713c}
+details code{background:#dcebc9}
+
+footer{background:var(--noche);color:#b9c6d4;padding:40px max(5vw,18px);font-size:15px}
+footer div{max-width:1180px;margin:auto;display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;align-items:center}
+footer a{color:#fff}
+@media(max-width:920px){.dos{grid-template-columns:minmax(0,1fr)}ol{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){
+ nav a{display:none}
+ #inicio::before{background:linear-gradient(#0c1828c4,#0c182880 52%,#0c182800 74%)}
+ .lema{margin-block:26px auto;padding:0}.lema p{font-size:17px}
+ .mundos{align-self:stretch}.mundos button{flex:1;padding-inline:10px}
+ ol{grid-template-columns:minmax(0,1fr)}ol li{display:grid;grid-template-columns:64px 1fr;gap:4px 18px}ol svg{grid-row:span 2;margin:0}
+ details{padding-inline:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg style="display:none">
+  <symbol id="bajar" viewBox="0 0 20 20"><path fill="currentColor" d="M8 1h4v7h5v2h-2v2h-2v2h-2v2H9v-2H7v-2H5v-2H3V8h5zM2 17h16v2H2z"/></symbol>
+  <symbol id="play" viewBox="0 0 20 20"><path fill="currentColor" d="M4 2h3v2h3v2h3v2h3v4h-3v2h-3v2H7v2H4z"/></symbol>
+  <symbol id="llave" viewBox="0 0 20 20"><path fill="currentColor" fill-rule="evenodd" d="M2 5h8v3h9v7h-3v-3h-2v3h-3v-3h-1v3H2zm3 3v4h2V8z"/></symbol>
+  <symbol id="mods" viewBox="0 0 20 20"><path fill="currentColor" d="M2 2h7v7H2zM11 2h7v7h-7zM2 11h7v7H2zM11 11h7v7h-7z"/></symbol>
+  <symbol id="mundo" viewBox="0 0 20 20"><path fill="currentColor" d="M1 8h18v3h-2v2h-2v2h-2v2h-2v2H9v-2H7v-2H5v-2H3v-2H1zM8 1h4v2h2v4H6V3h2z"/></symbol>
+  <symbol id="pieza" viewBox="0 0 20 20"><path fill="currentColor" d="M2 6h5V2h5v4h6v6h-3v2h3v5H2v-5h3v-4H2z"/></symbol>
+</svg>
+
+<header id="inicio">
+  <canvas id="escena" aria-hidden="true"></canvas>
+  <nav aria-label="Secciones">
+    <b><img src="img/cubo.png" width="38" height="38" alt="">Launcher</b>
+    <a href="#pasos">Instalar</a><a href="#menu">El menú</a><a href="#dudas">Dudas</a>
+  </nav>
+  <div class="lema">
+    <h1>Un código y ya estás jugando</h1>
+    <p>Este launcher vive dentro de tu Minecraft. Canjea el código de tu sesión, pulsa JUGAR y los mods se instalan y se actualizan solos.</p>
+    <a class="boton" href="https://github.com/piruchraul-max/launcher-modpacks/releases/latest/download/Instalar.bat"><svg width="26" height="26" aria-hidden="true"><use href="#bajar"/></svg>Descargar</a>
+    <p class="nota">Gratis para Windows, con Minecraft 1.21.1 y Fabric<span id="version"></span></p>
+  </div>
+  <div class="mundos" role="group" aria-label="Fondo según la sesión">
+    <button type="button" data-tema="universal" aria-pressed="true">Universal</button>
+    <button type="button" data-tema="quiu" aria-pressed="false">MindsSafio</button>
+  </div>
+</header>
+
+<main>
+<section class="banda" id="pasos">
+  <h2>Instálalo en cuatro pasos</h2>
+  <ol>
+    <li><svg aria-hidden="true"><use href="#pieza"/></svg><h3>Pon Fabric</h3><p>Instala <a href="https://fabricmc.net/use/installer/">Fabric</a> para Minecraft 1.21.1. Si ya lo tienes, salta este paso.</p></li>
+    <li><svg aria-hidden="true"><use href="#bajar"/></svg><h3>Abre el instalador</h3><p>Con Minecraft cerrado, abre <code>Instalar.bat</code>. Pone el launcher en tu carpeta de mods.</p></li>
+    <li><svg aria-hidden="true"><use href="#llave"/></svg><h3>Canjea tu código</h3><p>Abre Minecraft con el perfil de Fabric, entra en Código y escribe el que te dieron.</p></li>
+    <li><svg aria-hidden="true"><use href="#play"/></svg><h3>Pulsa JUGAR</h3><p>El juego se cierra y se abre con tu sesión. La primera vez puede tardar unos minutos.</p></li>
+  </ol>
+</section>
+
+<section class="banda" id="menu">
+  <div class="dos">
+    <div class="marco"><img id="captura" src="img/menu-universal.jpg" width="1280" height="720" alt="Menú del launcher con el fondo universal: islas flotantes, un molino y el botón JUGAR"></div>
+    <div>
+      <h2>Cada sesión trae su mundo</h2>
+      <ul>
+        <li><svg aria-hidden="true"><use href="#mundo"/></svg><div><b>Fondos vivos</b><span>El menú cambia con la sesión que elijas. MindsSafio abre la dimensión Quiu, con sus criaturas.</span></div></li>
+        <li><svg aria-hidden="true"><use href="#mods"/></svg><div><b>Todo separado</b><span>Cada sesión guarda sus propios mods, mundos y ajustes.</span></div></li>
+        <li><svg aria-hidden="true"><use href="#bajar"/></svg><div><b>Siempre al día</b><span>Al pulsar JUGAR descarga solo lo que haya cambiado y te enseña cuánto falta.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="banda" id="dudas">
+  <h2>Dudas frecuentes</h2>
+  <div>
+    <details open><summary>¿Dónde consigo un código?</summary><p>Te lo da quien organiza la sesión a la que quieres entrar. Sin código, el launcher se instala, pero no abre ninguna.</p></details>
+    <details><summary>Me sale «Actualización obligatoria»</summary><p>Hay una versión nueva del launcher. Pulsa ACTUALIZAR: el juego se cierra y se abre solo. Si falla, revisa tu internet y pulsa REINTENTAR, o vuelve a abrir el instalador con Minecraft cerrado.</p></details>
+    <details><summary>¿Se borran mis mundos o mis otros mods?</summary><p>No. Cada sesión tiene su carpeta dentro de <code>.minecraft\instancias</code>, aparte de lo tuyo.</p></details>
+    <details><summary>¿Puedo instalarlo a mano?</summary><p>Sí. Descarga <a href="https://github.com/piruchraul-max/launcher-modpacks/releases/latest/download/launcher.jar">launcher.jar</a> y ponlo en <code>.minecraft\mods</code> con Minecraft cerrado. Si ya había un launcher nuestro en esa carpeta, quítalo primero para no tener dos.</p></details>
+    <details><summary>El instalador dice que no encontró Minecraft</summary><p>Abre Minecraft una vez para que se cree su carpeta, ciérralo y prueba de nuevo.</p></details>
+  </div>
+</section>
+</main>
+
+<footer><div>
+  <p>Launcher de Modpacks, por FepiAnimations. <a href="https://github.com/piruchraul-max/launcher-modpacks/releases">Todas las versiones</a></p>
+  <p>Proyecto de fans. No es un producto oficial de Minecraft ni está aprobado por Mojang o Microsoft.</p>
+</div></footer>
+
+<script src="temas.js"></script>
+<script>
+{
+// La misma escena que dibuja el launcher (Escena.java): un lienzo de 640x360 que cubre la portada.
+const lienzo=document.getElementById('escena'),g=lienzo.getContext('2d'),quieto=matchMedia('(prefers-reduced-motion: reduce)');
+const PIEZAS={universal:['lejos','cerca','aspas','globo','nube1','nube2','pajaro'],quiu:['lejos','cerca','largo','abanicos','ave','cuerda']},hechas={};
+const S=Math.sin,mod=(a,b)=>((a%b)+b)%b,azar=(i,j)=>{const v=S(i*127.1+j*311.7)*43758.5453;return v-Math.floor(v)};
+let tema='universal',antes=null,cambio=-9,rx=0,ry=0,mx=0,my=0,visible=true,ultimo=0,k=1;
+function carga(n){
+  if(hechas[n])return hechas[n];
+  const e=hechas[n]={img:{},m:TEMAS[n],lista:false};
+  Promise.all(PIEZAS[n].map(p=>new Promise((si,no)=>{const i=new Image;i.onload=si;i.onerror=no;i.src='temas/'+n+'/'+p+(p==='lejos'?'.jpg':'.png');e.img[p]=i}))).then(()=>{e.lista=true;if(quieto.matches)pinta(1)}).catch(()=>{});
+  return e;
+}
+const capa=(e,p,f)=>g.drawImage(e.img[p],-16-rx*f,-9-ry*f*.5,672,378);
+const cosa=(e,p,x,y,s,t)=>{const[c,n,w,h,ox,oy,seg]=e.m[p],i=mod(Math.floor(t/seg*n),n);g.drawImage(e.img[p],i%c*w,Math.floor(i/c)*h,w,h,x-ox*.5*s,y-oy*.5*s,w*.5*s,h*.5*s)};
+const mota=(x,y,l,a,c,h=l)=>{if(a<=0)return;g.globalAlpha=Math.min(1,a);g.fillStyle=c;g.fillRect(x,y,l,h);g.globalAlpha=1};
+const DIBUJO={
+universal(e,t){
+  capa(e,'lejos',4);const px=-rx*4,py=-ry*2,c=e.m.cascada,eje=e.m.molino,fin=Math.min(c[3],279);
+  cosa(e,'nube2',mod(t*3+520,800)-80,62+py,.8,0);cosa(e,'nube1',mod(t*5+250,820)-90,44+py,1.1,0);cosa(e,'nube2',mod(t*6.5+40,820)-90,88+py,1.2,0);
+  for(let i=0;i<22;i++)mota(c[0]+1+azar(i,3)*(c[2]-c[0]-4)+px,c[1]+mod(t*(55+25*azar(i,1))+azar(i,2)*200,fin-c[1])+py,2,.75,'#fff');
+  for(let i=0;i<12;i++){const p=mod(t*.7+azar(i,5),1);mota((c[0]+c[2])/2+(azar(i,6)-.5)*34*(.4+p)+px,fin-p*9+py,2.5,(1-p)*.6,'#fff')}
+  cosa(e,'globo',mod(t*7+440,800)-80+px*1.3,150+S(t*.6)*6+py,1,0);
+  for(let i=0;i<5;i++)cosa(e,'pajaro',mod(t*34+420-Math.abs(i-2)*26,900)-100,92+(i-2)*13+S(t*1.3+i)*3+py,.9,t+i*.13);
+  cosa(e,'aspas',eje[0]+px,eje[1]+py,1,t);capa(e,'cerca',9);
+  for(let i=0;i<26;i++){const p=mod(t*(.035+.03*azar(i,1))+azar(i,2),1);mota(mod(azar(i,3)*760+p*190+S(t*1.4+i)*9,760)-60,60+p*290,1.5+azar(i,4),Math.min(p,1-p)*8,i%3?'#f29ab6':'#fff2c4')}
+},
+quiu(e,t){
+  capa(e,'lejos',4);const px=-rx*4,py=-ry*2,qx=-rx*9,qy=-ry*4.5,c=e.m.cuerdas,a=e.m.charca;
+  for(let i=0;i<3;i++)cosa(e,'ave',mod(t*(30+i*5)+i*310+200,860)-110+px,92+i*21+S(t*.9+i*2)*9+py,.62+i*.13,t+i*.21);
+  cosa(e,'largo',mod(t*21+420,900)-130+px,e.m.largo[7]+1+py,1,t);cosa(e,'abanicos',mod(t*84+300,1900)-130+px*1.4,e.m.abanicos[7]+2+py,1,t);
+  capa(e,'cerca',9);
+  for(let i=0;i<9;i++){const p=.5+.5*S(t*1.3+i*2.1),w=5+p*9;mota(a[0]+14+azar(i,7)*(a[2]-a[0]-40)-w/2+qx,a[4]+2+azar(i,8)*(a[5]-a[4]-4)+qy,w,p*.45,'#d9fff5',.7)}
+  const im=e.img.cuerda,W=e.m.cuerda[2];
+  for(let i=0;i<c.length/2;i++){
+    const x0=c[i*2],y0=c[i*2+1],largo=y0+20;
+    for(let j=0;j<2;j++){const p=mod(t*.45+i*.29+j*.5,1),w=5+p*16;for(const l of[-1,1])mota(x0-w/2+qx,y0+l*p*2.6+qy,w,(1-p)*.55,'#e6fff8',.7)}
+    for(let j=0;j*6<largo;j++){const s=largo-j*6;g.drawImage(im,0,175-j*12%47,W,12,x0+s*.014*S(t*.8+i*1.7)+S(t*1.5+s*.02+i)*1.2+qx-W/4,y0-j*6-6+qy,W/2,6.3)}
+  }
+  for(let i=0;i<34;i++){const p=mod(t*(.02+.02*azar(i,1))+azar(i,2),1);mota(415+azar(i,3)*150+S(t*.5+i)*10+qx,290-p*280+qy,1+azar(i,4),Math.min(1,Math.min(p,1-p)*6)*(.45+.4*S(t*2+i)),'#fff3c2')}
+}};
+function pinta(t){
+  const w=lienzo.width,h=lienzo.height,F=.35,va=t-cambio,sale=antes&&(va<F||!carga(tema).lista),e=carga(sale?antes:tema);
+  if(antes&&!carga(tema).lista)cambio=Math.max(cambio,t-F); // espera a oscuras a que lleguen las imágenes
+  if(!e.lista)return;
+  const s=Math.max(w/640,h/360),ancho=640*s;
+  // en pantallas altas se ve la parte derecha, donde está lo interesante
+  g.setTransform(s,0,0,s,(w-ancho)*(w<h?.8:.5),h-360*s);g.imageSmoothingQuality='high';DIBUJO[sale?antes:tema](e,t);
+  const n=sale?Math.min(1,va/F):antes?1-(va-F)/F:0;if(n>0){g.setTransform(1,0,0,1,0,0);mota(0,0,w,n,'#0a1016',h)}
+}
+function mide(){k=Math.min(2,devicePixelRatio||1);lienzo.width=lienzo.clientWidth*k;lienzo.height=lienzo.clientHeight*k;if(quieto.matches)pinta(cambio+1)}
+const tam=new ResizeObserver(mide);tam.observe(lienzo);
+const veo=new IntersectionObserver(x=>{visible=x[0].isIntersecting});veo.observe(lienzo);
+addEventListener('pointermove',x=>{mx=x.clientX/innerWidth*2-1;my=x.clientY/innerHeight*2-1});
+const paso=ms=>{const t=ms/1000,dt=Math.min(.1,t-ultimo);ultimo=t;if(visible&&!quieto.matches){rx+=(mx-rx)*Math.min(1,dt*4);ry+=(my-ry)*Math.min(1,dt*4);pinta(t)}requestAnimationFrame(paso)};
+carga(tema);requestAnimationFrame(paso);
+const foto=document.getElementById('captura'),FOTO={universal:['img/menu-universal.jpg','Menú del launcher con el fondo universal: islas flotantes, un molino y el botón JUGAR'],quiu:['img/menu-mindssafio.jpg','Menú del launcher con MindsSafio elegido: la dimensión Quiu, sus criaturas y el botón JUGAR']};
+document.querySelectorAll('[data-tema]').forEach(b=>b.onclick=()=>{
+  if(b.dataset.tema===tema)return;antes=quieto.matches?null:tema;tema=b.dataset.tema;cambio=ultimo;
+  document.querySelectorAll('[data-tema]').forEach(o=>o.setAttribute('aria-pressed',o===b));[foto.src,foto.alt]=FOTO[tema];if(carga(tema).lista&&quieto.matches)pinta(cambio+1);
+});
+// versión publicada; si GitHub no contesta, no se muestra
+fetch('https://api.github.com/repos/piruchraul-max/launcher-modpacks/releases/latest').then(r=>r.ok?r.json():null).then(v=>{if(v&&v.tag_name)document.getElementById('version').textContent=' · versión '+v.tag_name.replace(/^v/,'')}).catch(()=>{});
+}
+</script>
+</body>
+</html>
